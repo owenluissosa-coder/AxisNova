@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AxisNova">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>AxisNova - Documentación Médica IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5568d3;
+            --primary-light: #8195f5;
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --gradient-brand: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Auth Screens */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--gradient-brand);
+        }
+
+        .auth-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 400px;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-brand);
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .auth-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-brand);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .auth-switch a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .error-message {
+            background: #fee;
+            color: var(--danger);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* App Header */
+        .app-header {
+            background: var(--gradient-brand);
+            color: white;
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-icon {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .header-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: white;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .menu-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom));
+            z-index: 99;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Main Content */
+        .app-content {
+            padding: 1.5rem 1.5rem calc(5rem + env(safe-area-inset-bottom));
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--gradient-brand);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Recording Interface */
+        .record-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem 0;
+        }
+
+        .record-button {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--danger) 0%, #fb7185 100%);
+            color: white;
+            font-size: 3.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .record-button:active {
+            transform: scale(0.95);
+        }
+
+        .record-button.recording {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        .timer {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--danger);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .timer.active {
+            opacity: 1;
+        }
+
+        .specialty-select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            background: white;
+        }
+
+        /* History List */
+        .history-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .history-item:active {
+            transform: scale(0.98);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .history-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .history-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .history-specialty {
+            display: inline-block;
+            background: var(--gradient-brand);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Profile */
+        .profile-header {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-brand);
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-email {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .profile-info {
+            background: var(--bg-main);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .btn-logout {
+            background: var(--danger);
+            margin-top: 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .modal-content {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <div class="auth-logo-icon">⚡</div>
+                <h1 class="auth-title">AxisNova</h1>
+                <p class="auth-subtitle">Documentación médica inteligente</p>
+            </div>
+
+            <div id="loginError" class="error-message"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="tu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span id="loginBtnText">Iniciar Sesión</span>
+                    <div id="loginSpinner" class="spinner hidden"></div>
+                </button>
+            </form>
+
+            <div class="auth-switch">
+                ¿No tienes cuenta? <a href="#" onclick="showRegister()">Regístrate</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Screen -->
+    <div id="registerScreen" class="auth-container hidden">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <div class="auth-logo-icon">⚡</div>
+                <h1 class="auth-title">Crear Cuenta</h1>
+                <p class="auth-subtitle">Únete a AxisNova</p>
+            </div>
+
+            <div id="registerError" class="error-message"></div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">Nombre Completo</label>
+                    <input type="text" id="registerName" class="form-input" placeholder="Dr. Juan Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="tu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Especialidad</label>
+                    <select id="registerSpecialty" class="form-input" required>
+                        <option value="">Selecciona tu especialidad</option>
+                        <option value="general">Medicina General</option>
+                        <option value="pediatria">Pediatría</option>
+                        <option value="cardiologia">Cardiología</option>
+                        <option value="traumatologia">Traumatología</option>
+                        <option value="ginecologia">Ginecología</option>
+                        <option value="dermatologia">Dermatología</option>
+                        <option value="psiquiatria">Psiquiatría</option>
+                        <option value="emergencias">Emergencias</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="Mínimo 6 caracteres" required minlength="6">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span id="registerBtnText">Crear Cuenta</span>
+                    <div id="registerSpinner" class="spinner hidden"></div>
+                </button>
+            </form>
+
+            <div class="auth-switch">
+                ¿Ya tienes cuenta? <a href="#" onclick="showLogin()">Inicia Sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <div class="header-icon">⚡</div>
+                    <div class="header-title">AxisNova</div>
+                </div>
+                <div class="header-user">
+                    <div class="user-avatar" id="userAvatar"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="app-content">
+            <!-- Home Screen -->
+            <div id="homeScreen" class="screen active">
+                <div class="section-title">¡Hola, <span id="userName"></span>! 👋</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statsNotes">0</div>
+                        <div class="stat-label">Notas Creadas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statsTime">0h</div>
+                        <div class="stat-label">Tiempo Ahorrado</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem; font-weight: 700;">Nueva Consulta</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Especialidad</label>
+                        <select id="recordSpecialty" class="specialty-select">
+                            <option value="general">🩺 Medicina General</option>
+                            <option value="pediatria">👶 Pediatría</option>
+                            <option value="cardiologia">❤️ Cardiología</option>
+                            <option value="traumatologia">🦴 Traumatología</option>
+                            <option value="ginecologia">🤰 Ginecología</option>
+                            <option value="dermatologia">🧴 Dermatología</option>
+                            <option value="psiquiatria">🧠 Psiquiatría</option>
+                            <option value="emergencias">🚑 Emergencias</option>
+                        </select>
+                    </div>
+
+                    <div class="record-container">
+                        <button id="recordBtn" class="record-button">🎙️</button>
+                        <div id="recordTimer" class="timer">00:00</div>
+                        <button id="processBtn" class="btn btn-primary" style="max-width: 280px;" disabled>
+                            ✨ Generar Nota con IA
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Screen -->
+            <div id="historyScreen" class="screen">
+                <div class="section-title">Historial de Notas 📚</div>
+                <div id="historyList"></div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div id="profileScreen" class="screen">
+                <div class="section-title">Mi Perfil 👤</div>
+                
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar"></div>
+                        <div class="profile-name" id="profileName"></div>
+                        <div class="profile-email" id="profileEmail"></div>
+                    </div>
+
+                    <div class="profile-info">
+                        <div class="info-row">
+                            <span class="info-label">Especialidad</span>
+                            <span class="info-value" id="profileSpecialty"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Miembro desde</span>
+                            <span class="info-value" id="profileSince"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Notas generadas</span>
+                            <span class="info-value" id="profileNotes"></span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-logout" onclick="logout()">
+                        🚪 Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('home')">
+                <div class="nav-icon">🏠</div>
+                <div>Inicio</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('history')">
+                <div class="nav-icon">📚</div>
+                <div>Historial</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('profile')">
+                <div class="nav-icon">👤</div>
+                <div>Perfil</div>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Note Detail Modal -->
+    <div id="noteModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Nota Clínica</h2>
+                <button class="modal-close" onclick="closeNoteModal()">×</button>
+            </div>
+            <div class="modal-content" id="modalContent"></div>
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="copyModalContent()">
+                📋 Copiar Nota
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentUser = null;
+        let isRecording = false;
+        let recordingStartTime = null;
+        let timerInterval = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            setupEventListeners();
+        });
+
+        // Auth Check
+        function checkAuth() {
+            const user = localStorage.getItem('axisNovaUser');
+            if (user) {
+                currentUser = JSON.parse(user);
+                showApp();
+            }
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('recordBtn').addEventListener('click', toggleRecording);
+            document.getElementById('processBtn').addEventListener('click', processRecording);
+        }
+
+        // Show/Hide Screens
+        function showLogin() {
+            document.getElementById('registerScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        }
+
+        function showRegister() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('registerScreen').classList.remove('hidden');
+        }
+
+        function showApp() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('registerScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            loadUserData();
+            loadHistory();
+        }
+
+        // Handle Login
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            showLoading('login', true);
+            
+            // Simulate API call
+            setTimeout(() => {
+                const users = JSON.parse(localStorage.getItem('axisNovaUsers') || '[]');
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    delete user.password;
+                    currentUser = user;
+                    localStorage.setItem('axisNovaUser', JSON.stringify(user));
+                    showApp();
+                } else {
+                    showError('login', 'Email o contraseña incorrectos');
+                    showLoading('login', false);
+                }
+            }, 800);
+        }
+
+        // Handle Register
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const specialty = document.getElementById('registerSpecialty').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            showLoading('register', true);
+            
+            // Simulate API call
+            setTimeout(() => {
+                const users = JSON.parse(localStorage.getItem('axisNovaUsers') || '[]');
+                
+                if (users.find(u => u.email === email)) {
+                    showError('register', 'Este email ya está registrado');
+                    showLoading('register', false);
+                    return;
+                }
+                
+                const newUser = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    specialty,
+                    password,
+                    createdAt: new Date().toISOString(),
+                    stats: {
+                        notesCreated: 0,
+                        timeSaved: 0
+                    }
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('axisNovaUsers', JSON.stringify(users));
+                
+                delete newUser.password;
+                currentUser = newUser;
+                localStorage.setItem('axisNovaUser', JSON.stringify(newUser));
+                
+                showApp();
+            }, 800);
+        }
+
+        // Load User Data
+        function loadUserData() {
+            const firstName = currentUser.name.split(' ')[0];
+            document.getElementById('userName').textContent = firstName;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            document.getElementById('profileAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profileSpecialty').textContent = getSpecialtyName(currentUser.specialty);
+            document.getElementById('profileSince').textContent = new Date(currentUser.createdAt).toLocaleDateString('es-ES');
+            document.getElementById('profileNotes').textContent = currentUser.stats.notesCreated;
+            
+            document.getElementById('statsNotes').textContent = currentUser.stats.notesCreated;
+            document.getElementById('statsTime').textContent = Math.floor(currentUser.stats.timeSaved / 60) + 'h';
+        }
+
+        // Navigation
+        function navigateTo(screen) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(screen + 'Screen').classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            if (screen === 'history') {
+                loadHistory();
+            }
+        }
+
+        // Recording
+        async function toggleRecording() {
+            if (!isRecording) {
+                await startRecording();
+            } else {
+                stopRecording();
+            }
+        }
+
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = () => {
+                    document.getElementById('processBtn').disabled = false;
+                };
+                
+                mediaRecorder.start();
+                isRecording = true;
+                recordingStartTime = Date.now();
+                
+                document.getElementById('recordBtn').classList.add('recording');
+                document.getElementById('recordBtn').textContent = '⏸️';
+                document.getElementById('recordTimer').classList.add('active');
+                
+                timerInterval = setInterval(updateTimer, 1000);
+                updateTimer();
+                
+            } catch (error) {
+                alert('Error al acceder al micrófono: ' + error.message);
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+                
+                document.getElementById('recordBtn').classList.remove('recording');
+                document.getElementById('recordBtn').textContent = '🎙️';
+                
+                clearInterval(timerInterval);
+            }
+        }
+
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - recordingStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('recordTimer').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // Process Recording
+        async function processRecording() {
+            const specialty = document.getElementById('recordSpecialty').value;
+            
+            document.getElementById('processBtn').disabled = true;
+            document.getElementById('processBtn').innerHTML = '<div class="spinner"></div> Procesando...';
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                const note = {
+                    id: Date.now(),
+                    userId: currentUser.id,
+                    specialty: specialty,
+                    date: new Date().toISOString(),
+                    content: generateDemoNote(specialty),
+                    template: 'soap'
+                };
+                
+                saveNote(note);
+                
+                // Update stats
+                currentUser.stats.notesCreated++;
+                currentUser.stats.timeSaved += 15; // 15 min per note
+                updateUserStats();
+                
+                // Reset
+                document.getElementById('recordTimer').classList.remove('active');
+                document.getElementById('recordTimer').textContent = '00:00';
+                document.getElementById('processBtn').innerHTML = '✨ Generar Nota con IA';
+                document.getElementById('processBtn').disabled = true;
+                
+                // Show success
+                alert('¡Nota generada exitosamente! 🎉\nRevísala en tu historial.');
+                navigateTo('history');
+                
+            }, 2000);
+        }
+
+        function generateDemoNote(specialty) {
+            return `NOTA CLÍNICA - ${getSpecialtyName(specialty).toUpperCase()}
+Fecha: ${new Date().toLocaleDateString('es-ES')}
+
+SUBJETIVO:
+Paciente refiere motivo de consulta específico para ${getSpecialtyName(specialty)}.
+
+OBJETIVO:
+- Signos vitales dentro de parámetros normales
+- Examen físico sin hallazgos patológicos significativos
+
+ANÁLISIS:
+Diagnóstico preliminar acorde a hallazgos clínicos.
+
+PLAN:
+1. Tratamiento específico indicado
+2. Controles programados
+3. Educación al paciente
+
+Códigos CIE-10: [Generados automáticamente]
+
+---
+Generado con AxisNova ⚡`;
+        }
+
+        // Notes Management
+        function saveNote(note) {
+            const notes = JSON.parse(localStorage.getItem('axisNovaNotes') || '[]');
+            notes.unshift(note);
+            localStorage.setItem('axisNovaNotes', JSON.stringify(notes));
+        }
+
+        function loadHistory() {
+            const notes = JSON.parse(localStorage.getItem('axisNovaNotes') || '[]');
+            const userNotes = notes.filter(n => n.userId === currentUser.id);
+            
+            const historyList = document.getElementById('historyList');
+            
+            if (userNotes.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <h3>No hay notas aún</h3>
+                        <p>Crea tu primera nota usando el grabador</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            historyList.innerHTML = userNotes.map(note => `
+                <div class="history-item" onclick="showNote(${note.id})">
+                    <div class="history-header">
+                        <div class="history-title">Nota Clínica #${note.id.toString().slice(-4)}</div>
+                        <div class="history-date">${new Date(note.date).toLocaleDateString('es-ES')}</div>
+                    </div>
+                    <div class="history-specialty">${getSpecialtyName(note.specialty)}</div>
+                </div>
+            `).join('');
+        }
+
+        function showNote(noteId) {
+            const notes = JSON.parse(localStorage.getItem('axisNovaNotes') || '[]');
+            const note = notes.find(n => n.id === noteId);
+            
+            if (note) {
+                document.getElementById('modalTitle').textContent = `Nota - ${getSpecialtyName(note.specialty)}`;
+                document.getElementById('modalContent').textContent = note.content;
+                document.getElementById('noteModal').classList.add('show');
+            }
+        }
+
+        function closeNoteModal() {
+            document.getElementById('noteModal').classList.remove('show');
+        }
+
+        function copyModalContent() {
+            const content = document.getElementById('modalContent').textContent;
+            navigator.clipboard.writeText(content);
+            alert('✅ Nota copiada al portapapeles');
+        }
+
+        // Update Stats
+        function updateUserStats() {
+            localStorage.setItem('axisNovaUser', JSON.stringify(currentUser));
+            
+            const users = JSON.parse(localStorage.getItem('axisNovaUsers') || '[]');
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].stats = currentUser.stats;
+                localStorage.setItem('axisNovaUsers', JSON.stringify(users));
+            }
+            
+            loadUserData();
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('¿Seguro que deseas cerrar sesión?')) {
+                localStorage.removeItem('axisNovaUser');
+                currentUser = null;
+                location.reload();
+            }
+        }
+
+        // Helpers
+        function showError(type, message) {
+            const errorDiv = document.getElementById(type + 'Error');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+            setTimeout(() => errorDiv.classList.remove('show'), 4000);
+        }
+
+        function showLoading(type, show) {
+            const btn = document.getElementById(type + 'BtnText');
+            const spinner = document.getElementById(type + 'Spinner');
+            
+            if (show) {
+                btn.classList.add('hidden');
+                spinner.classList.remove('hidden');
+            } else {
+                btn.classList.remove('hidden');
+                spinner.classList.add('hidden');
+            }
+        }
+
+        function getSpecialtyName(specialty) {
+            const names = {
+                general: 'Medicina General',
+                pediatria: 'Pediatría',
+                cardiologia: 'Cardiología',
+                traumatologia: 'Traumatología',
+                ginecologia: 'Ginecología',
+                dermatologia: 'Dermatología',
+                psiquiatria: 'Psiquiatría',
+                emergencias: 'Emergencias'
+            };
+            return names[specialty] || specialty;
+        }
+
+        // Install PWA
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+    </script>
+</body>
+</html>
